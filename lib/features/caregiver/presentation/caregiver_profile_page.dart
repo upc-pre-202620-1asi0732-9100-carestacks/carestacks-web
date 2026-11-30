@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
 import '../data/caregiver_models.dart';
@@ -54,10 +55,10 @@ class CaregiverProfilePage extends StatelessWidget {
     return CareAppShell(
       destination: CareNavDestination.profile,
       onDestinationSelected: onNavigate,
-      title: 'Perfil',
+      title: AppStrings.current.navProfile,
       subtitle: user.email,
       userName: user.fullName,
-      userRole: 'Cuidador',
+      userRole: AppStrings.current.caregiverRole,
       onLogout: onLogout,
       onNotificationsPressed: onNotificationsPressed,
       notificationCount: unread,
@@ -82,11 +83,10 @@ class CaregiverProfilePage extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           if (dashboard.patients.isEmpty)
-            const CareEmptyState(
+            CareEmptyState(
               icon: Icons.group_add_outlined,
-              title: 'Sin pacientes vinculados',
-              message:
-                  'Cuando aceptes una invitación, el paciente aparecerá aquí con los permisos que haya compartido.',
+              title: AppStrings.current.profileEmptyTitle,
+              message: AppStrings.current.profileEmptyMessage,
             )
           else
             CareGrid(

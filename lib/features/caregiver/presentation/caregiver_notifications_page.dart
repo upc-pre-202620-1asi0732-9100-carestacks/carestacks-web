@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/utils/date_formatters.dart';
 import '../../../core/widgets/widgets.dart';
@@ -32,7 +33,7 @@ Future<void> showCaregiverNotifications(
             foregroundColor: AppColors.primaryDark,
             elevation: 0,
             title: Text(
-              'Notificaciones',
+              AppStrings.current.notifications,
               style: AppTextStyles.titleLarge.copyWith(
                 color: AppColors.primaryDark,
               ),
@@ -47,7 +48,7 @@ Future<void> showCaregiverNotifications(
   return showGeneralDialog<void>(
     context: context,
     barrierDismissible: true,
-    barrierLabel: 'Notificaciones',
+    barrierLabel: AppStrings.current.notifications,
     barrierColor: AppColors.neutral.withAlpha(64),
     transitionDuration: const Duration(milliseconds: 190),
     pageBuilder: (_, _, _) => Align(
@@ -67,7 +68,7 @@ Future<void> showCaregiverNotifications(
                     children: [
                       Expanded(
                         child: Text(
-                          'Notificaciones',
+                          AppStrings.current.notifications,
                           style: AppTextStyles.titleLarge.copyWith(
                             fontSize: 20,
                           ),
@@ -160,10 +161,10 @@ class _CaregiverNotificationsPanelState
         CareSectionTitle('Avisos', count: notifications.length),
         const SizedBox(height: 6),
         if (notifications.isEmpty)
-          const CareEmptyState(
+          CareEmptyState(
             dense: true,
             icon: Icons.notifications_none,
-            message: 'No hay notificaciones sincronizadas todavía.',
+            message: AppStrings.current.notificationsEmpty,
           )
         else
           for (int index = 0; index < notifications.length; index++) ...[

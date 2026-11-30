@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/utils/date_formatters.dart';
@@ -58,12 +59,12 @@ class _CaregiverAgendaPageState extends State<CaregiverAgendaPage> {
     return CareAppShell(
       destination: CareNavDestination.agenda,
       onDestinationSelected: widget.onNavigate,
-      title: 'Agenda',
+      title: AppStrings.current.navAgenda,
       subtitle: patient == null
-          ? 'Sin paciente activo'
+          ? AppStrings.current.noActivePatient
           : '${patient.patientFullName} · ${CareDateFormatters.monthTitle(_visibleMonth)}',
       userName: widget.dashboard.user.fullName,
-      userRole: 'Cuidador',
+      userRole: AppStrings.current.caregiverRole,
       onLogout: widget.onLogout,
       onNotificationsPressed: widget.onNotificationsPressed,
       notificationCount: unread,
@@ -75,7 +76,7 @@ class _CaregiverAgendaPageState extends State<CaregiverAgendaPage> {
         ),
         if (allowed)
           CareHeaderButton(
-            label: 'Nuevo evento',
+            label: AppStrings.current.newEvent,
             icon: Icons.add_rounded,
             onPressed: () => _showEventForm(context),
           ),
@@ -84,7 +85,7 @@ class _CaregiverAgendaPageState extends State<CaregiverAgendaPage> {
           ? Padding(
               padding: EdgeInsets.fromLTRB(layout.gutter, 0, layout.gutter, 12),
               child: CarePrimaryButton(
-                label: 'Agregar evento',
+                label: AppStrings.current.addEvent,
                 icon: Icons.add_rounded,
                 onPressed: () => _showEventForm(context),
               ),
@@ -121,14 +122,14 @@ class _CaregiverAgendaPageState extends State<CaregiverAgendaPage> {
                     dense: true,
                     icon: Icons.lock_outline,
                     message: patient == null
-                        ? 'Acepta una invitación para ver la agenda.'
-                        : 'Este paciente no compartió su agenda.',
+                        ? AppStrings.current.agendaRailLocked
+                        : AppStrings.current.agendaNotShared,
                   )
                 else if (selectedEvents.isEmpty)
                   CareEmptyState(
                     dense: true,
                     icon: Icons.event_available_outlined,
-                    message: 'Sin eventos para este día.',
+                    message: AppStrings.current.noEventsThisDay,
                   )
                 else
                   for (final event in selectedEvents) ...[
@@ -169,11 +170,11 @@ class _CaregiverAgendaPageState extends State<CaregiverAgendaPage> {
         CareEmptyState(
           icon: patient == null ? Icons.group_add_outlined : Icons.lock_outline,
           title: patient == null
-              ? 'Sin paciente activo'
-              : 'Agenda no compartida',
+              ? AppStrings.current.noActivePatient
+              : AppStrings.current.agendaNotSharedTitle,
           message: patient == null
-              ? 'Acepta una invitación para gestionar la agenda de salud.'
-              : 'Este paciente no habilitó el acceso a su agenda.',
+              ? AppStrings.current.agendaLockedNoPatientManage
+              : AppStrings.current.agendaLockedShared,
         )
       else ...[
         _WeekHeadline(weekStart: weekStart, eventCount: weekEvents.length),
@@ -221,7 +222,7 @@ class _CaregiverAgendaPageState extends State<CaregiverAgendaPage> {
             CareEmptyState(
               dense: true,
               icon: Icons.event_available_outlined,
-              message: 'Sin eventos para este día.',
+              message: AppStrings.current.noEventsThisDay,
             ),
         ],
       ],
@@ -258,13 +259,13 @@ class _CaregiverAgendaPageState extends State<CaregiverAgendaPage> {
         CareEmptyState(
           icon: patient == null ? Icons.group_add_outlined : Icons.lock_outline,
           message: patient == null
-              ? 'Acepta una invitación para revisar la agenda.'
-              : 'Este paciente no compartió su agenda.',
+              ? AppStrings.current.agendaLockedNoPatientReview
+              : AppStrings.current.agendaNotShared,
         )
       else if (selectedEvents.isEmpty)
-        const CareEmptyState(
+        CareEmptyState(
           icon: Icons.event_available_outlined,
-          message: 'No hay eventos programados para este día.',
+          message: AppStrings.current.noScheduledEventsThisDay,
         )
       else
         for (final event in selectedEvents) ...[

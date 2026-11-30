@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/network/care_connect_api_client.dart';
 import '../../../core/theme/theme.dart';
@@ -94,20 +95,19 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
   }
 
   Future<void> _submit() async {
+    final strings = AppStrings.current;
     final email = _emailController.text.trim();
     final password = _passwordController.text;
     if (email.isEmpty || password.isEmpty) {
-      setState(() => _error = 'Ingresá tu correo y contraseña.');
+      setState(() => _error = strings.validationEmptyCredentials);
       return;
     }
     if (_registerMode && _nameController.text.trim().isEmpty) {
-      setState(() => _error = 'Ingresá tu nombre completo.');
+      setState(() => _error = strings.validationEmptyName);
       return;
     }
     if (_registerMode && password.length < 8) {
-      setState(
-        () => _error = 'La contraseña debe tener al menos 8 caracteres.',
-      );
+      setState(() => _error = strings.validationShortPassword);
       return;
     }
 
@@ -133,7 +133,7 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
     } on ApiException catch (error) {
       setState(() => _error = error.message);
     } catch (_) {
-      setState(() => _error = 'No se pudo iniciar sesión. Intentá nuevamente.');
+      setState(() => _error = AppStrings.current.genericLoginError);
     } finally {
       if (mounted) setState(() => _submitting = false);
     }
@@ -142,6 +142,7 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
   @override
   Widget build(BuildContext context) {
     final layout = CareLayout.of(context);
+    final strings = AppStrings.current;
 
     final form = Center(
       child: SingleChildScrollView(
@@ -153,18 +154,25 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               if (!layout.isDesktop) ...[
-                const _BrandMark(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: const [_BrandMark(), LanguageToggle()],
+                ),
                 const SizedBox(height: 24),
-              ],
+              ] else
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: const LanguageToggle(),
+                ),
               Text(
-                _registerMode ? 'Crear cuenta' : 'Iniciar sesión',
+                _registerMode ? strings.registerTitle : strings.loginTitle,
                 style: layout.pageTitle,
               ),
               const SizedBox(height: 6),
               Text(
                 _registerMode
-                    ? 'Registra tu cuenta de cuidador para recibir invitaciones de pacientes.'
-                    : 'Entra con tu cuenta de cuidador para ver la agenda, los documentos y el diario del paciente.',
+                    ? strings.registerSubtitle
+                    : strings.loginSubtitle,
                 style: layout.bodyMuted,
               ),
               const SizedBox(height: 24),
@@ -178,9 +186,9 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
                       TextField(
                         controller: _nameController,
                         textInputAction: TextInputAction.next,
-                        decoration: const InputDecoration(
-                          labelText: 'Nombres y apellidos',
-                          hintText: 'Ej. Patricia López',
+                        decoration: InputDecoration(
+                          labelText: strings.fullNameLabel,
+                          hintText: strings.fullNameHint,
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -189,10 +197,10 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
-                      decoration: const InputDecoration(
-                        labelText: 'Correo electrónico',
-                        hintText: 'nombre@ejemplo.com',
-                        prefixIcon: Icon(Icons.email_outlined, size: 20),
+                      decoration: InputDecoration(
+                        labelText: strings.emailLabel,
+                        hintText: strings.emailHint,
+                        prefixIcon: const Icon(Icons.email_outlined, size: 20),
                       ),
                     ),
                     const SizedBox(height: 14),
@@ -200,10 +208,10 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
                       controller: _passwordController,
                       obscureText: true,
                       onSubmitted: (_) => _submit(),
-                      decoration: const InputDecoration(
-                        labelText: 'Contraseña',
+                      decoration: InputDecoration(
+                        labelText: strings.passwordLabel,
                         hintText: '••••••••',
-                        prefixIcon: Icon(Icons.lock_outline, size: 20),
+                        prefixIcon: const Icon(Icons.lock_outline, size: 20),
                       ),
                     ),
                     if (_error != null) ...[
@@ -218,8 +226,12 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
                     const SizedBox(height: 20),
                     CarePrimaryButton(
                       label: _submitting
-                          ? (_registerMode ? 'Creando cuenta…' : 'Ingresando…')
-                          : (_registerMode ? 'Crear cuenta' : 'Ingresar'),
+                          ? (_registerMode
+                                ? strings.creatingAccount
+                                : strings.signingIn)
+                          : (_registerMode
+                                ? strings.createAccountButton
+                                : strings.signInButton),
                       enabled: !_submitting,
                       onPressed: _submit,
                     ),
@@ -234,8 +246,8 @@ class _CaregiverLoginPageState extends State<_CaregiverLoginPage> {
                       : () => setState(() => _registerMode = !_registerMode),
                   child: Text(
                     _registerMode
-                        ? '¿Ya tienes una cuenta? Inicia sesión'
-                        : '¿No tienes cuenta? Crear cuenta',
+                        ? strings.toggleToLogin
+                        : strings.toggleToRegister,
                   ),
                 ),
               ),
@@ -268,6 +280,7 @@ class _AuthBrandPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.current;
     return Container(
       color: AppColors.primaryDark,
       padding: const EdgeInsets.fromLTRB(48, 48, 48, 40),
@@ -277,7 +290,7 @@ class _AuthBrandPanel extends StatelessWidget {
           const _BrandMark(onDark: true),
           const Spacer(),
           Text(
-            'Todo el cuidado de tu paciente, en una sola vista.',
+            strings.brandHeadline,
             style: AppTextStyles.headlineLarge.copyWith(
               fontSize: 32,
               height: 40 / 32,
@@ -285,23 +298,23 @@ class _AuthBrandPanel extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 28),
-          const _BrandPoint(
+          _BrandPoint(
             icon: Icons.calendar_today_outlined,
-            label: 'Agenda de salud con la semana completa a la vista',
+            label: strings.brandPointAgenda,
           ),
           const SizedBox(height: 14),
-          const _BrandPoint(
+          _BrandPoint(
             icon: Icons.description_outlined,
-            label: 'Documentos médicos ordenados y buscables',
+            label: strings.brandPointDocuments,
           ),
           const SizedBox(height: 14),
-          const _BrandPoint(
+          _BrandPoint(
             icon: Icons.edit_note_outlined,
-            label: 'Diario de seguimiento compartido con la familia',
+            label: strings.brandPointDiary,
           ),
           const Spacer(),
           Text(
-            'Acceso sujeto a los permisos que cada paciente comparte.',
+            strings.brandFooter,
             style: AppTextStyles.bodySmall.copyWith(
               color: AppColors.primaryLight,
             ),
