@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../i18n/app_strings.dart';
 import '../layout/care_breakpoints.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -84,7 +85,7 @@ class CareNotificationsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Tooltip(
-      message: 'Notificaciones',
+      message: AppStrings.current.notifications,
       child: Material(
         color: AppColors.surface,
         shape: const CircleBorder(side: BorderSide(color: AppColors.border)),

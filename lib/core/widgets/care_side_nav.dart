@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../i18n/app_strings.dart';
+import '../i18n/language_toggle.dart';
 import '../layout/care_breakpoints.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
@@ -65,6 +67,14 @@ class CareSideNav extends StatelessWidget {
                 ],
               ),
             ),
+            if (showLabels)
+              Padding(
+                padding: EdgeInsets.fromLTRB(horizontal, 0, horizontal, 4),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: const LanguageToggle(),
+                ),
+              ),
             const Divider(height: 1, thickness: 1, color: AppColors.border),
             Padding(
               padding: EdgeInsets.fromLTRB(horizontal, 14, horizontal, 18),
@@ -123,7 +133,7 @@ class _Brand extends StatelessWidget {
                 ),
               ),
               Text(
-                'Portal de cuidado',
+                AppStrings.current.brandSubtitle,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.bodySmall.copyWith(
@@ -173,7 +183,7 @@ class _NavItem extends StatelessWidget {
           const SizedBox(width: 12),
           Expanded(
             child: Text(
-              destination.label,
+              AppStrings.current.nav(destination),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTextStyles.labelMedium.copyWith(
@@ -240,7 +250,10 @@ class _NavItem extends StatelessWidget {
     );
 
     if (showLabel) return withIndicator;
-    return Tooltip(message: destination.label, child: withIndicator);
+    return Tooltip(
+      message: AppStrings.current.nav(destination),
+      child: withIndicator,
+    );
   }
 }
 
@@ -301,7 +314,7 @@ class _UserFooter extends StatelessWidget {
           Tooltip(message: name, child: avatar),
           const SizedBox(height: 6),
           IconButton(
-            tooltip: 'Cerrar sesión',
+            tooltip: AppStrings.current.logout,
             onPressed: onLogout,
             icon: const Icon(Icons.logout, size: 18),
             color: AppColors.iconMuted,

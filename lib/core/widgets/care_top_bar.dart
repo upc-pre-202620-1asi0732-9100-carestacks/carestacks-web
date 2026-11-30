@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../i18n/app_strings.dart';
+import '../i18n/language_toggle.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'care_page_header.dart';
@@ -36,7 +38,7 @@ class CareTopBar extends StatelessWidget {
                 width: 48,
                 height: 48,
                 child: IconButton(
-                  tooltip: 'Menú',
+                  tooltip: AppStrings.current.menu,
                   onPressed: onMenuPressed,
                   icon: const Icon(Icons.menu, size: 25),
                   color: AppColors.primaryDark,
@@ -53,6 +55,10 @@ class CareTopBar extends StatelessWidget {
                   color: AppColors.primaryDark,
                 ),
               ),
+            ),
+            const Padding(
+              padding: EdgeInsets.only(right: 4),
+              child: LanguageToggle(),
             ),
             if (showNotifications && onNotificationsPressed != null)
               Padding(

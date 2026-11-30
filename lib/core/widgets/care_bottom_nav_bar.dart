@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../i18n/app_strings.dart';
 import '../theme/app_colors.dart';
 
 enum CareNavDestination {
@@ -48,6 +49,7 @@ class CareBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final strings = AppStrings.current;
     return NavigationBarTheme(
       data: NavigationBarThemeData(
         indicatorColor: AppColors.primaryLight,
@@ -75,7 +77,7 @@ class CareBottomNavBar extends StatelessWidget {
                 destination.selectedIcon,
                 color: AppColors.primary,
               ),
-              label: destination.label,
+              label: strings.nav(destination),
             ),
         ],
       ),
