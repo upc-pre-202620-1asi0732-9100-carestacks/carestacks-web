@@ -206,7 +206,7 @@ class AppStrings {
     loginTitle: 'Iniciar sesión',
     registerTitle: 'Crear cuenta',
     loginSubtitle:
-        'Entra con tu cuenta de cuidador para ver la agenda, los documentos y el diario del paciente CI/CD',
+        'Hola Mundo:)',
     registerSubtitle:
         'Registra tu cuenta de cuidador para recibir invitaciones de pacientes.',
     fullNameLabel: 'Nombres y apellidos',
