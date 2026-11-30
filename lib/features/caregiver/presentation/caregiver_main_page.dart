@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -269,13 +270,13 @@ class _ErrorState extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    'No pudimos cargar tus datos',
+                    AppStrings.current.errorTitle,
                     style: layout.cardTitle.copyWith(fontSize: 20),
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    error ?? 'Revisa tu conexión o vuelve a iniciar sesión.',
+                    error ?? AppStrings.current.errorDefaultMessage,
                     style: layout.bodyMuted,
                     textAlign: TextAlign.center,
                   ),
@@ -284,13 +285,13 @@ class _ErrorState extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       CareHeaderButton(
-                        label: 'Reintentar',
+                        label: AppStrings.current.retry,
                         icon: Icons.refresh,
                         onPressed: onRetry,
                       ),
                       const SizedBox(width: 10),
                       CareHeaderButton(
-                        label: 'Cerrar sesión',
+                        label: AppStrings.current.logout,
                         tone: CareHeaderButtonTone.neutral,
                         onPressed: onLogout,
                       ),

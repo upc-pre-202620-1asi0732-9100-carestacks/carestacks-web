@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/utils/date_formatters.dart';
@@ -56,21 +57,21 @@ class _CaregiverDiaryPageState extends State<CaregiverDiaryPage> {
     return CareAppShell(
       destination: CareNavDestination.diary,
       onDestinationSelected: widget.onNavigate,
-      title: 'Diario',
+      title: AppStrings.current.navDiary,
       subtitle: patient == null
-          ? 'Sin paciente activo'
+          ? AppStrings.current.noActivePatient
           : last == null
           ? '${patient.patientFullName} · sin notas todavía'
           : '${patient.patientFullName} · ${entries.length} notas, última ${CareDateFormatters.relative(last.entryDate)}',
       userName: widget.dashboard.user.fullName,
-      userRole: 'Cuidador',
+      userRole: AppStrings.current.caregiverRole,
       onLogout: widget.onLogout,
       onNotificationsPressed: widget.onNotificationsPressed,
       notificationCount: unread,
       actions: [
         if (allowed)
           CareHeaderButton(
-            label: 'Nueva nota',
+            label: AppStrings.current.newNote,
             icon: Icons.add_rounded,
             onPressed: () => _startNewEntry(context),
           ),
@@ -79,7 +80,7 @@ class _CaregiverDiaryPageState extends State<CaregiverDiaryPage> {
           ? Padding(
               padding: EdgeInsets.fromLTRB(layout.gutter, 0, layout.gutter, 12),
               child: CarePrimaryButton(
-                label: 'Nueva nota',
+                label: AppStrings.current.newNote,
                 icon: Icons.add_rounded,
                 onPressed: () => _startNewEntry(context),
               ),
@@ -94,18 +95,19 @@ class _CaregiverDiaryPageState extends State<CaregiverDiaryPage> {
                   ? Icons.group_add_outlined
                   : Icons.lock_outline,
               title: patient == null
-                  ? 'Sin paciente activo'
-                  : 'Diario no compartido',
+                  ? AppStrings.current.noActivePatient
+                  : AppStrings.current.diaryNotSharedTitle,
               message: patient == null
-                  ? 'Acepta una invitación para leer y escribir el diario de seguimiento.'
-                  : 'Este paciente no habilitó el acceso a su diario.',
+                  ? AppStrings.current.diaryLockedNoPatient
+                  : AppStrings.current.diaryLockedShared,
             )
           else if (entries.isEmpty)
             CareEmptyState(
               icon: Icons.edit_note_outlined,
-              title: 'El diario está vacío',
-              message:
-                  'Registra cómo pasó el día ${patient.patientFullName.split(' ').first}: ánimo, sueño, apetito o cualquier señal a seguir.',
+              title: AppStrings.current.diaryEmptyTitle,
+              message: AppStrings.current.diaryEmptyMessage(
+                patient.patientFullName.split(' ').first,
+              ),
             )
           else
             CareGrid(

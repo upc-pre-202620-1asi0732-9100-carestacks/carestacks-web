@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/utils/date_formatters.dart';
 import '../../../core/widgets/widgets.dart';
@@ -47,10 +48,10 @@ class CaregiverHomePage extends StatelessWidget {
     return CareAppShell(
       destination: CareNavDestination.home,
       onDestinationSelected: onNavigate,
-      title: 'Hola, $firstName',
+      title: AppStrings.current.greeting(firstName),
       subtitle: CareDateFormatters.longDate(today),
       userName: dashboard.user.fullName,
-      userRole: 'Cuidador',
+      userRole: AppStrings.current.caregiverRole,
       onLogout: onLogout,
       onNotificationsPressed: onNotificationsPressed,
       notificationCount: unread + invitations.length,
@@ -97,10 +98,10 @@ class CaregiverHomePage extends StatelessWidget {
       if (patient == null)
         CareEmptyState(
           icon: Icons.group_add_outlined,
-          title: 'Aún no tienes pacientes activos',
+          title: AppStrings.current.homeEmptyTitle,
           message: invitations.isEmpty
-              ? 'Cuando un paciente te invite a su cuidado, la invitación aparecerá aquí para aceptarla o rechazarla.'
-              : 'Acepta una de las invitaciones pendientes para empezar a ver su agenda, documentos y diario.',
+              ? AppStrings.current.homeEmptyNoInvitations
+              : AppStrings.current.homeEmptyWithInvitations,
         )
       else
         _NextEventHero(
@@ -471,12 +472,12 @@ class _NextEventHero extends StatelessWidget {
             children: [
               if (onConfirm != null && event.status == 'PENDING')
                 CareHeaderButton(
-                  label: 'Confirmar',
+                  label: AppStrings.current.confirm,
                   icon: Icons.check_rounded,
                   onPressed: onConfirm,
                 ),
               CareHeaderButton(
-                label: 'Ver en agenda',
+                label: AppStrings.current.viewInAgenda,
                 tone: CareHeaderButtonTone.neutral,
                 onPressed: onOpenAgenda,
               ),

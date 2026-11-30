@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../../core/i18n/i18n.dart';
 import '../../../core/network/api_exception.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/utils/date_formatters.dart';
@@ -50,12 +51,12 @@ class _CaregiverDocumentsPageState extends State<CaregiverDocumentsPage> {
     return CareAppShell(
       destination: CareNavDestination.documents,
       onDestinationSelected: widget.onNavigate,
-      title: 'Documentos',
+      title: AppStrings.current.navDocuments,
       subtitle: patient == null
-          ? 'Sin paciente activo'
+          ? AppStrings.current.noActivePatient
           : '${patient.patientFullName} · ${all.length} archivos en el historial',
       userName: widget.dashboard.user.fullName,
-      userRole: 'Cuidador',
+      userRole: AppStrings.current.caregiverRole,
       onLogout: widget.onLogout,
       onNotificationsPressed: widget.onNotificationsPressed,
       notificationCount: unread,
@@ -70,7 +71,7 @@ class _CaregiverDocumentsPageState extends State<CaregiverDocumentsPage> {
           ),
         if (allowed)
           CareHeaderButton(
-            label: 'Subir documento',
+            label: AppStrings.current.uploadDocument,
             icon: Icons.upload_file_outlined,
             onPressed: () => _showDocumentForm(context),
           ),
@@ -91,11 +92,11 @@ class _CaregiverDocumentsPageState extends State<CaregiverDocumentsPage> {
                   ? Icons.group_add_outlined
                   : Icons.lock_outline,
               title: patient == null
-                  ? 'Sin paciente activo'
-                  : 'Documentos no compartidos',
+                  ? AppStrings.current.noActivePatient
+                  : AppStrings.current.documentsNotSharedTitle,
               message: patient == null
-                  ? 'Acepta una invitación para ver el historial médico compartido.'
-                  : 'Este paciente no habilitó el acceso a sus documentos.',
+                  ? AppStrings.current.documentsLockedNoPatient
+                  : AppStrings.current.documentsLockedShared,
             )
           else ...[
             _TypeFilters(
@@ -110,8 +111,8 @@ class _CaregiverDocumentsPageState extends State<CaregiverDocumentsPage> {
               CareEmptyState(
                 icon: Icons.folder_off_outlined,
                 message: all.isEmpty
-                    ? 'Todavía no hay documentos sincronizados para este paciente.'
-                    : 'Ningún documento coincide con la búsqueda.',
+                    ? AppStrings.current.documentsEmptyNone
+                    : AppStrings.current.documentsNoMatch,
               )
             else if (layout.isCompact)
               for (final item in documents) ...[
@@ -150,8 +151,8 @@ class _CaregiverDocumentsPageState extends State<CaregiverDocumentsPage> {
                     dense: true,
                     icon: Icons.touch_app_outlined,
                     message: documents.isEmpty
-                        ? 'No hay documentos para revisar.'
-                        : 'Elige un documento de la lista para ver su detalle.',
+                        ? AppStrings.current.documentsRailNone
+                        : AppStrings.current.documentsRailPick,
                   )
                 else
                   _DocumentDetail(item: selected),
